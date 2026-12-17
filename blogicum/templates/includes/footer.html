@@ -1,0 +1,8 @@
+<footer class="border-top text-center py-3">
+  <p>© Блогикум</p>
+  {% if user.is_authenticated %}
+    <form id="logout-form" method="post" action="{% url 'logout' %}" class="d-none">
+      {% csrf_token %}
+    </form>
+  {% endif %}
+</footer>

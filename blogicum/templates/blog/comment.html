@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}
+  {% if '/edit_comment/' in request.path %}
+    Редактирование комментария
+  {% else %}
+    Удаление комментария
+  {% endif %}
+{% endblock %}
+{% block content %}
+  <div class="col d-flex justify-content-center">
+    <div class="card" style="width: 40rem;">
+      <div class="card-header">
+        {% if '/edit_comment/' in request.path %}
+          Редактирование комментария
+        {% else %}
+          Удаление комментария
+        {% endif %}
+      </div>
+      <div class="card-body">
+        <form method="post"{% if '/edit_comment/' in request.path %} action="{% url 'blog:edit_comment' comment.post_id comment.id %}"{% endif %}>
+          {% csrf_token %}
+          {% if '/edit_comment/' in request.path %}
+            {{ form.as_p }}
+          {% else %}
+            <p>{{ comment.text|linebreaksbr }}</p>
+          {% endif %}
+          <button type="submit" class="btn btn-primary">Отправить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
